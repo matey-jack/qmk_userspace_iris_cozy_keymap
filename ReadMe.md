@@ -3,29 +3,36 @@
 This keymap is a child of three different parents:
  - US ANSI
  - German Qwertz
- - My personal ergonomic letter map implemented as a national "keyboard layout" for various operating systems: https://github.com/matey-jack/gemuetliche-tastatur – This itself is based on a "wide hands" mod for ANSI keyboards
+ - My personal ergonomic letter map implemented as a national "keyboard layout" for various operating 
+   systems: https://github.com/matey-jack/gemuetliche-tastatur – This itself is based on a "wide hands" mod for ANSI 
+   keyboards. 
 
-The keymap assumes that your computer is running the "US extended international" layout. 
-It works on US ANSI as well, but then, of course, all the non-English letters and some other characters are missing! 
-There is a switch in the keymap to allow apostrophe and quote in US ext int'l to be typed the same as ANSI. (Details below.)
+![Iris CE with MBK Glow key caps reflecting this key map as closely as the caps allow](<Iris CE with Cozy Keyboard mapping 2026-12.jpg>) 
 
-The US / German mix is mostly reflected in the distribution of punctuation characters, 
-while my "gemuetliche Tastatur" brings the concept of typing a letter (here E) with the right thumb. 
-(Shift on the edge of the home row also indirectly comes from there.)
+The Iris CE has been my main keyboard since about 2025-02. I did my initial exploration of columnar split keymaps for a 
+few intense weeks (and then less intense months) on the Ergodox and then transferred most of the learnings to the Iris.
+Thus, a lot of actual mappings on the tip of `main` are still the same as when creating this repo in 2025-09.
+The biggest change was in 2026-02: moving the German Umlauts äöü to the base layer (and ß to Shift+9) from the accents 
+layer where I had them at the start. (Ironically I also had them on the base layer in an earlier variant before this repo.)
 
-What makes this keymap special is that I have already typed with a "software split" (aka "wide") keymap on the traditional ANSI layout for many years. 
-The finger movement for this physical split keyboard is now very similar to the wide ANSI keymap that can be used on any dumb keyboard, even laptops. 
+# Versions
 
-TODO: Screeshot of the AltGr and Nav layer from the spreadsheet.
+I initially used US Ext. Intl. as the software base "keyboard layout", because some application shortcuts (notably 
+Ctrl+/ and Alt+/ do not work with the German layout in Windows and/or Linux). The keymap for this is in the `cozy` 
+folder and it is frozen at the state of 2026-09. 
 
-So while this Iris keymap is very compatible with the ANSI / ISO fingerings, those fingerings match the wide mod, which is not always the traditional one.
+Using US Ext. Intl. has a lot of other drawbacks, so I switched to German E1 as the base and found that it is indeed 
+the better choice:
+ - German E1 is exactly the same on Linux and Windows, and it is highly compatible with the base German layout (in case 
+   of using a device that does not support E1). This is the biggest advantage over US Ext. Intl. where Linux does have 
+   a US ANSI compatible variant, but Windows doesn't, so I effectively needed to switch between both. And that didn't 
+   just affect rare or accented characters, but English staples like the apostrophe and double quotes!
+ - Some silly apps has problems with the US Ext Intl German Umlauts, see [my other keymap] for the full story.
 
+[my other keymap]: https://github.com/matey-jack/qmk-vial-userspace-sofle
 
-![Iris CE with MBK Glow key caps reflecting this key map as closely as the caps allow](<Iris CE with Cozy Keyboard mapping 2025-09.jpg>) TODO: update for `+=` change to base layer!
+So in short: the most current version is `cozy_de`.
 
-[Google Sheet with the exact keymapping (at some point in time)](https://docs.google.com/spreadsheets/d/1JkIiKLAgzVKIijrSS0zbML-NLrd7E52zQ_xwXzjz3oQ/edit?usp=sharing)
-
-Web app which shows the rationale behind the letter mapping: https://matey-jack.github.io/key-layout-visualizer/#layout=1&split=1&mapping=cozy-german (I won't go into that here. You can use Qwerty or Colemak or anything else with the rest of my layout. It will even simplify the mapping, because the apostrophe can move back to the right side, not having the finger conflict with T on pinky anymore.)
 
 ## Note to self: building on Boxi
 
@@ -36,8 +43,38 @@ In WSL:
 
 The userspace is already linked (I forgot how) and keyboard and keymap are configured.       
 
+# The actual keymap and rationale behind it
+
+What makes this keymap special is that I have already typed with a "software split" (aka "wide") keymap on the traditional ANSI layout for many years.
+The finger movement for this physical split keyboard is now very similar to the wide ANSI keymap that can be used on any dumb keyboard, even laptops.
+Assigning E to the right thumb also comes from this keymap for ANSI/ISO keyboards.
+And even the stack of parentheses on the AltGr layer.
+
+The biggest change compared to the (larger) ANSI/ISO keymap is that more punctuation characters move to the AltGr layer
+and some also move to the Shift layer. I actually coined the term "colloquial punctuation" for this: keep all 
+characters needed for everyday (non-technical) writing like Email, chat, etc available on the base and Shift levels 
+only. My other project has a long write-up about this [here](https://github.com/matey-jack/key-layout-visualizer/blob/main/docs/key-levels.md).
+It also has a [visualization of the 
+layers](https://matey-jack.github.io/key-layout-visualizer/#layout=3&midShift=0&mapping=QWERTY&viz=8&nav=0&colloquial=0&soThumbShift=0).
+
+[Google Sheet with the exact keymapping (at some point in time)](https://docs.google.com/spreadsheets/d/1JkIiKLAgzVKIijrSS0zbML-NLrd7E52zQ_xwXzjz3oQ/edit?usp=sharing)
+
+## The letter mapping
+
+One day I thought that Colemak was too hard to learn and I didn't know about QWPR (aka Quipper) yet, 
+also I liked the idea of typing E with a thumb. So I derived a keymap from Qwertz, which moved the very frequently used
+letters R, N, I, and T to the home keys by swapping them with the original home key letters (F, J, K, and Ö).
+Here's a [typing effort comparison] for several letter maps including my "Cozy", Colemak, Quipper, and others.
+
+[typing effort comparison]: https://matey-jack.github.io/key-layout-visualizer/#layout=3&midShift=0&mapping=QWERTY&viz=9&nav=0&colloquial=0&soThumbShift=0&angle=0
+
+Most of the other keymap features do not depend on my specific keymap and would work as well with Colemak or any other 
+letter mapping. 
+
 ## Some key points of the layout (other than the letter mapping)
  
+TODO: Umlauts and some other details are outdated and still need fixing
+
 Many keys are in the same (relative) position as on a traditional keyboard:
  - On the left edge we have Escape, Tab, Shift, Ctrl in the traditional order. 
    Since Alt is also in the traditional position, Alt+Tab remains the same gesture.
