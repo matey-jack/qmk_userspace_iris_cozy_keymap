@@ -200,7 +200,8 @@ One-shot layer / combining accents:
   needed things available at all ... and in a relatively memorable position.
 - To make typing French and Spanish easy, this layer also contains some of the most popular accent-letter pairs directly
   mapped to the key of the letter; and some others next to that letter. This means that the more laborious way of using
-  the combining accent keys won't be needed in most cases.
+  the combining accent keys won't be needed in most cases. Those characters are é, è, à, ñ and ç. (All mapped to their 
+  base letter, except è which is on the key to the right of 'e'.)
 - Note that it wouldn't make sense to add anything on this layer, which is often pressed with another key on the same
   layer. For example, I can input `<=` by holding AltGr while pressing `<` and `=`, whereas the one-shot modifier would
   have to be pressed for each character again. But those cases are already covered on the Base, Shift, and AltGr layers!
@@ -255,11 +256,8 @@ Modifiers:
 I can't emphasize enough how useful the number row is on a keyboard: not only can I reuse muscle memory from traditional
 keyboards, but I can also look at the keycaps which directly show base and shift layer characters and indirectly show
 the number of the function key and some hint at the AltGr key. (For example, € on $, ‰ on %, and similar.)
-
-Each key carries up to five functions.
-
 This is why I wouldn't want one of those "40%" or minimal keyboards which drop the number row and spread its content
-onto many more layers all over the rest of the keyboard.
+onto many more layers all over the rest of the keyboard!
 
 ## Status of the design
 
@@ -296,17 +294,9 @@ Details of how well everything is production tested:
 
 ## Accented letters
 
-E1 is what makes this keymap's combining-accent layer complete. On top of the acute, grave and
-circumflex that the standard German layout already has, it adds a **dead tilde**, a **dead
-cedilla** and a **dead stroke**, and moves the **dead diaeresis**. All seven sit on row 1 of the
-`L_COMBINE` layer, so any accent-letter pair can be composed by typing the accent and then the
-letter. The `#define` block at the head of `cozy_de/keymap.c` names each one's xkb key and level,
-so they can be checked against `reference/xkb/symbols/de` without a Linux box at hand.
+TODO: move the following to a comment in the code or remove it entirely, since it's implementation detail.
 
-The five most frequent pairs also have a **one-key macro** on that layer: é, è, à, ñ and ç.
-These are minuscules only — the capitals É È À Ñ Ç are rare enough to be worth the two keystrokes,
-and are typed with the explicit dead accent followed by a shifted letter. The macros clear all
-modifiers before sending their dead key, because in the German layout a held Shift would turn
+The macros clear all modifiers before sending their dead key, because in the German layout a held Shift would turn
 ´ into ` (silently making è out of é), and would push the AltGr dead keys onto E1's unassigned
 AltGr+Shift level, where they produce nothing at all.
 
@@ -340,9 +330,6 @@ while holding Ctrl, Alt or Win turns it into Tab, so `Ctrl+Tab`, `Alt+Tab` and `
 gestures they always were. Unlike the Shift overrides, this one suppresses no modifier, which is
 what lets you hold Alt (or Win) and tap ä several times to walk through the window list.
 
-A copy of the xkb sources of the assumed OS layout is in `reference/xkb/`,
-so that the AltGr mappings used in the keymap can be verified; see the README there.
-
 # Building this repository
 
 `qmk compile-userspace` doesn't show any error messages when it fails.
@@ -353,6 +340,11 @@ but I do need `qmk config user.overlay_dir=(where the user space is checked out)
 
 The Github Actions workflow compiles both keymaps on every push, to any branch.
 `cozy` and `cozy_de` are versioned, tagged and released the same way, but on separate ladders.
+
+## Reference software keymap
+
+A copy of the xkb sources of the assumed OS layout is in `reference/xkb/`,
+so that the AltGr mappings used in the keymap can be verified; see the README there.
 
 ## Versions and tags
 
