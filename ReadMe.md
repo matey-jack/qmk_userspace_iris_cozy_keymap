@@ -20,7 +20,7 @@ repo.)
 # Versions
 
 I initially used US Ext. Intl. as the software base "keyboard layout", because some application shortcuts (notably
-Ctrl+/ and Alt+/ do not work with the German layout in Windows and/or Linux). The keymap for this is in the `cozy`
+Ctrl+/ and Alt+/) do not work with the German layout in Windows and/or Linux. The keymap for this is in the `cozy`
 folder, and it is frozen at the state of 2026-09.
 
 Using US Ext. Intl. has a lot of other drawbacks, so I switched to German E1 as the base, which is officially
@@ -33,7 +33,7 @@ I found that German E1 is indeed the better choice:
   is the biggest advantage over US Ext. Intl. where Linux does have a US ANSI compatible variant, but Windows doesn't,
   so I effectively needed to switch between both. And that didn't just affect rare or accented characters, but English
   staples like the apostrophe and double quotes!
-- Some silly apps has problems with the US Ext Intl German Umlauts, see [my other keymap] for the full story.
+- Some silly apps have problems with the US Ext Intl German Umlauts, see [my other keymap] for the full story.
 - Finally German E1 has a software-defined fifth and sixth level (the fourth being Shift+AltGr pressed together)
   which amazingly also works on both Linux and Windows. Together with the other four levels, this covers all the
   characters I need, so that I can drop mapping characters via Unicode numbers – removing another mechanism that is
@@ -134,13 +134,13 @@ Punctuation and Shift mappings:
 - `?` is retained in its German position on Shift+0, which is a great analog to the (US and German) position of `!`.
 - `+` is on Shift+9 as a neighbor of `*`.
 - The bottom row triplet `,.-` is exactly as in the German standard, nicely carrying `;:_` on the Shift mapping, which
-  is both logical and comfortable, and lets us dispose with the `;:` key of US ANSI. The Shift labels `,<` and `.>` are
+  is both logical and comfortable, and lets us dispense with the `;:` key of US ANSI. The Shift labels `,<` and `.>` are
   still correct, though, because `<` and `>` are mapped to these keys on the AltGr layer (see "stack of parentheses"
   below).
 - `=` is mapped on the same layer and next to `<` and `>` for easy typing of `<=`, `>=` and fat arrows.
 - Big thanks goes to Pascal Getreuer for his "custom_shift_keys" module, which makes all this possible!
   I think that this is an essential tool to help non-American users make good keymaps for their language!
-- The apostrophe/quote key is the standard US shift-pairing, but as a key moves to the left hand to avoid bigram
+- The apostrophe/quote key is the standard US shift-pairing, but the key moves to the left hand to avoid bigram
   conflicts with the letter T. I recommend swapping this back to the right edge for anyone using a different letter
   mapping (like Colemak, Qwerty, or other).
 
@@ -155,7 +155,7 @@ QMK Layers:
   behavior of non-character keys.
 - AltGr is activated symmetrically with the secondary thumb keys (Delete and Enter) as a tap/hold.
   I find that tap/hold in those combinations is quite resilient against various typing styles. Tap/hold on letters that
-  are typed fast and ofte overlap with other letters does not work for me.
+  are typed fast and often overlap with other letters does not work for me.
 - The Fn activator has non-symmetric positions on both halves. On the left tap/hold with Escape is a great position to
   hit Function-keys.
   On the right, bottom row tap/hold with the rarely used Insert key, it's great for volume control, which is placed on
@@ -164,7 +164,7 @@ QMK Layers:
 One chameleon key to keep German Umlauts in acceptable positions:
 
 - ü and ö keep their positions from the 102 keyboard (ü as in Standard German, ö swaps with T in Cozy).
-- ä needs special treatment because it's key is lost on the smaller board (technically the space is taken over by Shift
+- ä needs special treatment because its key is lost on the smaller board (technically the space is taken over by Shift
   and ä could move down to the corner, but that's a bad place for a letter and also used as a tap/hold layer key which
   doesn't work well with letters.)
 - Therefore, we map ä to the same key as Tab using the Chameleon technique: using the key without modifier or with
@@ -174,7 +174,7 @@ One chameleon key to keep German Umlauts in acceptable positions:
   ways in which I tried to map the German Umlauts. (First I tried them on the AltGr layer, but that requires too much
   coordination of two key presses while typing; then on tap/hold keys (with Ctrl and Fn in the bottom corners and the
   third letter where the accent key currently sits), but that leads to typos and also those bottom corner diagonal
-  positions are not ergonomic to reach. And finally, I very long trial period of mapping the keys to a special combining
+  positions are not ergonomic to reach. And finally, a very long trial period of mapping the keys to a special combining
   accent layer. That worked better than the previous ways, but that extra combining key creates new bigram conflicts
   which became annoying once I started typing faster again.)
 - In short, this Chameleon solution has turned out to be the best of all workarounds for having only 56 keys on the
@@ -224,7 +224,7 @@ Fn layer:
 - F-keys on the number keys, mapped around, so that F11 (full-screen in many apps) and F12 lie close to Escape which is
   the Fn-activator.
 - Volume control on the < and > keys.
-- Everything else isn't thought through yet. I rarly use the other stuff there and will optimize it later.
+- Everything else isn't thought through yet. I rarely use the other stuff there and will optimize it later.
 
 Modifiers:
 
@@ -232,7 +232,7 @@ Modifiers:
   gestures (like Shift+Click for select, Ctrl+Scroll for Zoom, and similar).
 - Alt is the only modifier present only on one side because it's relatively rarely used. It's on the left so that it can
   be used when the right hand is on the mouse.
-- I initially had only one Windows/Command key, but I really missed the single-tab expose view from Ubuntu.
+- I initially had only one Windows/Command key, but I really missed the single-tap expose view from Ubuntu.
   To recreate that, I added a second Win key which on tap does not open the start menu, but the expose (or "task view",
   Win+Tab).
 - The Windows keys are the hardest to reach from the home position, but this is fine, since they are not part of a
@@ -269,7 +269,7 @@ Details of how well everything is production tested:
 
 * The position of basic keys (like Escape, Backspace, Tab, Shift, Enter, Ctrl): I defined those during the early days of
   my Ergodox use about 11 months ago.
-  All of that worked great both on the Ergodox and the Iris, so I am unlike to modify any of that.
+  All of that worked great both on the Ergodox and the Iris, so I am unlikely to modify any of that.
     - Exception: I initially thought that Space and Enter should be on symmetric (mirrored) positions, but later decided
       that the two most-used thumb keys (Space and E) should be in mirrored positions. I did this swap only recently and
       I'm still getting used to it. It also has the advantage that AltGr is now on mirrored thumb keys on each side.
