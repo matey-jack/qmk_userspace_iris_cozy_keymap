@@ -21,17 +21,39 @@ I initially used US Ext. Intl. as the software base "keyboard layout", because s
 Ctrl+/ and Alt+/ do not work with the German layout in Windows and/or Linux). The keymap for this is in the `cozy` 
 folder and it is frozen at the state of 2026-09. 
 
-Using US Ext. Intl. has a lot of other drawbacks, so I switched to German E1 as the base and found that it is indeed 
-the better choice:
- - German E1 is exactly the same on Linux and Windows, and it is highly compatible with the base German layout (in case 
-   of using a device that does not support E1). This is the biggest advantage over US Ext. Intl. where Linux does have 
-   a US ANSI compatible variant, but Windows doesn't, so I effectively needed to switch between both. And that didn't 
-   just affect rare or accented characters, but English staples like the apostrophe and double quotes!
- - Some silly apps has problems with the US Ext Intl German Umlauts, see [my other keymap] for the full story.
+Using US Ext. Intl. has a lot of other drawbacks, so I switched to German E1 as the base, which is officially 
+standardized as DIN 2137-1:2020-11.
+
+I found that German E1 is indeed the better choice:
+- The keymap implementation is exactly the same on Linux (xkb) and Windows.
+- It is also highly compatible with the base German layout (in case of using a device that does not support E1). This 
+  is the biggest advantage over US Ext. Intl. where Linux does have a US ANSI compatible variant, but Windows doesn't, 
+  so I effectively needed to switch between both. And that didn't just affect rare or accented characters, but English 
+  staples like the apostrophe and double quotes! 
+- Some silly apps has problems with the US Ext Intl German Umlauts, see [my other keymap] for the full story.
+- Finally German E1 has a software-defined fifth and sixth level (the fourth being Shift+AltGr pressed together) 
+  which amazingly also works on both Linux and Windows. Together with the other four levels, this covers all the 
+  characters I need, so that I can drop mapping characters via Unicode numbers – removing another mechanism that is 
+  differing on Windows and Linux.
 
 [my other keymap]: https://github.com/matey-jack/qmk-vial-userspace-sofle
 
 So in short: the most current version is `cozy_de`.
+
+
+# Technical differences between the `cozy` (us-intl) and `cozy_de` implementations
+
+`keyboards/keebio/iris_ce/keymaps/cozy_de` is a second keymap with the same physical layout,
+the same four layers and the same QMK keycodes as `cozy`, but with two differences:
+
+ - `cozy` has a custom-coded "quote mode" feature to switch between US ANSI and US Intl handling of the apostrophe and 
+   tilde keys. `cozy_de` plainly doesn't need this, because the German software keymaps are equal in the base and Shift 
+   levels as well as most AltGr level keys that are in the plain German keymap. (E1 mostly fills the unused spots and 
+   only moves some rarely used characters.)
+ - `cozy` uses the user module `getreuer/custom_shift_keys` while `cozy_de` covers the same functionality (and 
+   more!) using [QMK's built-in Key Overrides](https://docs.qmk.fm/features/key_overrides).
+ - In total, `cozy_de` has much less custom code in `process_record_user()`: some macros, printing the firmware 
+   version, and special handling of the "Windows expose" key.
 
 
 ## Note to self: building on Boxi
@@ -45,10 +67,10 @@ The userspace is already linked (I forgot how) and keyboard and keymap are confi
 
 # The actual keymap and rationale behind it
 
-What makes this keymap special is that I have already typed with a "software split" (aka "wide") keymap on the traditional ANSI layout for many years.
-The finger movement for this physical split keyboard is now very similar to the wide ANSI keymap that can be used on any dumb keyboard, even laptops.
-Assigning E to the right thumb also comes from this keymap for ANSI/ISO keyboards.
-And even the stack of parentheses on the AltGr layer.
+What makes this keymap special is that I have already typed with a "software split" (aka "wide") keymap on the 
+traditional ANSI layout for many years. The finger movement for this physical split keyboard is now very similar to the 
+wide ANSI keymap that can be used on any dumb keyboard, even laptops. Assigning E to the right thumb also comes from 
+this keymap for ANSI/ISO keyboards. And even the stack of parentheses on the AltGr layer. 
 
 The biggest change compared to the (larger) ANSI/ISO keymap is that more punctuation characters move to the AltGr layer
 and some also move to the Shift layer. I actually coined the term "colloquial punctuation" for this: keep all 
@@ -183,25 +205,6 @@ Details of how well everything is production tested:
 * AltGr characters: the important ones are stable for more than ten years, while some unimportant characters keep shifting around when something else changes. 
 * The accent layer: still needs production usage to evaluate its effectiveness.
 * The Letter mapping (just FYI, since probably few people come for that): I've been using this for more than ten years, and after recently trying to improve it without finding any worthwhile improvements, I will probably use it until the end of my life.
-
-# The `cozy_de` variant: standard German OS layout, no custom code
-
-`keyboards/keebio/iris_ce/keymaps/cozy_de` is a second keymap with the same physical layout,
-the same four layers and the same QMK keycodes as `cozy`, but with two differences:
-
- - It assumes that the computer runs the **German extended keyboard layout E1**
-   (xkb's `de(e1)`, standardized as DIN 2137-1:2020-11) instead of US extended international.
-   E1 is identical to the standard German layout on the plain and Shift levels, so only the
-   AltGr characters below actually depend on it.
- - It contains **no community modules and almost no custom code**.
-   The `getreuer/custom_shift_keys` module is replaced by [QMK's built-in Key Overrides](https://docs.qmk.fm/features/key_overrides),
-   and `process_record_user()` only prints the firmware version and replays the two-keystroke
-   sequences of the `custom_keycodes` enum in `cozy_de/keymap.c`.
-
-Because the German layout already has ä, ö, ü and ß as normal keys, one workaround of `cozy`
-is not needed here: the ANSI/Windows "quote mode" switch is gone, since the OS layout now decides
-what the accent keys do. In exchange, some characters of `cozy` have no equivalent on levels 1 to 3
-of `de(e1)` and are mapped to `KC_NO`; the head of `cozy_de/keymap.c` lists all of them with the reason.
 
 ## Accented letters
 
