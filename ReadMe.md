@@ -17,6 +17,11 @@ The biggest change was in 2026-02: moving the German Umlauts äöü to the base 
 layer where I had them at the start. (Ironically I also had them on the base layer in an earlier variant before this
 repo.)
 
+As of 2026-12, I have been using the entire keymap with only minimal updates for ten months every day.
+And except for the Umlaut mappings and the return key (both explained below), most things have been stable for already 
+two years now. So I am very confident that this is not just a really well-thought-out keymap, but also a practical 
+battle-tested one.
+
 # Versions
 
 I initially used US Ext. Intl. as the software base "keyboard layout", because some application shortcuts (notably
@@ -119,11 +124,12 @@ Thumb keys:
   right of space into an actual home key for the right thumb. When typing prose (normal English or German texts), the
   thumbs will not move sideways but only press down on the keys they are on. (That's why Shift is not on a thumb key! It
   would lead to same-finger bigrams.)
-- Out of Iris' four thumb keys on each side, only one more is easy to reach. I put (forward) Delete on one of them and
-  Enter on the other. This is the biggest change from the ANSI wide actually, and I find it both very practical and easy
-  to get used to. TODO: fix this, mention the Del/Ins mirror and the previous Space/Enter mirror. Reason for changing
-  (back to a more traditional) pinky-enter was that once I started typing faster on this keymap (which took more than a 
-  year of regular use!) the sequence "e" then Enter (or reverse) led to typos!
+- Out of Iris' four thumb keys on each side, only one more is easy to reach. Delete and Insert sit there as a mirrored 
+  pair, and Enter sits on the right pinky in its traditional place. 
+  + Earlier versions had Enter on the right thumb, mirroring Space. That felt practical and was easy to learn, but 
+    after more than a year of regular use I was typing fast enough that "e"+Enter sequences became a steady source of 
+    typos. The right thumb already owns E, so the two collided. I mention this specifically, because I think it was the 
+    only case where it took so much practical day-to-day use to realize that the original mapping wasn't good. 
 
 Punctuation and Shift mappings:
 
@@ -262,39 +268,6 @@ keyboards, but I can also look at the keycaps which directly show base and shift
 the number of the function key and some hint at the AltGr key. (For example, € on $, ‰ on %, and similar.)
 This is why I wouldn't want one of those "40%" or minimal keyboards which drop the number row and spread its content
 onto many more layers all over the rest of the keyboard!
-
-## Status of the design
-
-As of 2026-08, I have been using the entire keymap with only minimal updates for six months every day.
-And except for the Umlaut definitions, most things have been stable for about 18 months now.
-
-### Status from when I first wrote this ReadMe in 2026-02
-
-When I started with split ergo keyboards, I designed my first key map before even ordering the keyboard... and during
-the first days of use made a ton of adjustments. (For example, I tried the popular "backdelete on thumb" and found it
-catastrophic to get used to at a time when I needed it more than ever, because of all the other adjustments.)
-
-Details of how well everything is production tested:
-
-* The position of basic keys (like Escape, Backspace, Tab, Shift, Enter, Ctrl): I defined those during the early days of
-  my Ergodox use about 11 months ago.
-  All of that worked great both on the Ergodox and the Iris, so I am unlikely to modify any of that.
-    - Exception: I initially thought that Space and Enter should be on symmetric (mirrored) positions, but later decided
-      that the two most-used thumb keys (Space and E) should be in mirrored positions. I did this swap only recently and
-      I'm still getting used to it. It also has the advantage that AltGr is now on mirrored thumb keys on each side.
-      (Remember that AltGr is on the less-used keys to avoid mistypings due to the tap/hold logic.)
-* The Shift pairings: basically unchanged, since my first Iris keymap, and production-proven. (Even the Ergodox version
-  before that was only slightly different, because of having two more keys in the number row to work with.)
-    - I only recently removed the `/?` US keycap in favor of `+=`. After a few weeks, I can say that I like it!
-* The Nav layer: has been the same for more than ten years.
-  I actually got a programmable keyboard partly because the software implementation of the nav layer was unreliable.
-  Now with Firmware it's better indeed... but I miss having actual additional arrow keys. :-/
-* AltGr characters: the important ones are stable for more than ten years, while some unimportant characters keep
-  shifting around when something else changes.
-* The accent layer: still needs production usage to evaluate its effectiveness.
-* The Letter mapping (just FYI, since probably few people come for that): I've been using this for more than ten years,
-  and after recently trying to improve it without finding any worthwhile improvements, I will probably use it until the
-  end of my life.
 
 # Building this repository
 
