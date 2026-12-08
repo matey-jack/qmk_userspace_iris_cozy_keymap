@@ -194,10 +194,15 @@ One-shot layer / combining accents:
   with extra layers is always that the layer toggle itself takes away valuable mapping space, but since this layer is
   only rarely used, we can create a space-saving toggle: a one-shot layer triggered by a mapping that itself is on a
   layer!
-- In particular, this layer has all seven dead keys of German E1 (see "Accented letters" below), so that any
-  character-diacritics combinations can be made.
+- In particular, this layer has all seven dead keys of German E1, so that any character-diacritics combinations can be
+  made.
   Although this means having to press three keys in sequence to produce a letter like ÿ, it's good to have those rarely
   needed things available at all ... and in a relatively memorable position.
+  (The AltGr layer, in contrast, has the live `^`, `` ` `` and `~` needed for programming.)
+- The key mirroring the one-shot layer key on the other half is E1's Level-5 latch, which does the same thing in the OS
+  layout: it applies to the next keystroke only. This makes all of E1's levels 5 and 6 available, for example ¼½¾, æ, œ
+  and ø. (The level map for this is as in the Standard, so you can use the E1 documentation or the `reference/` in this 
+  repo to find it.)
 - To make typing French and Spanish easy, this layer also contains some of the most popular accent-letter pairs directly
   mapped to the key of the letter; and some others next to that letter. This means that the more laborious way of using
   the combining accent keys won't be needed in most cases. Those characters are é, è, à, ñ and ç. (All mapped to their 
@@ -292,44 +297,6 @@ Details of how well everything is production tested:
   and after recently trying to improve it without finding any worthwhile improvements, I will probably use it until the
   end of my life.
 
-## Accented letters
-
-TODO: move the following to a comment in the code or remove it entirely, since it's implementation detail.
-
-The macros clear all modifiers before sending their dead key, because in the German layout a held Shift would turn
-´ into ` (silently making è out of é), and would push the AltGr dead keys onto E1's unassigned
-AltGr+Shift level, where they produce nothing at all.
-
-A handful of `cozy`'s characters are not single keys on E1: it keeps them on level 5, behind an
-`ISO_Level5_Latch`. That latch is on the `L_ALTGR` layer as `DE_LVL5`, in the position that
-mirrors the `L_COMB` one-shot layer key on the other half of the board — the two are the same
-idea, one implemented in the firmware and one in the xkb config. Like a dead key it applies to
-the next keystroke. Which characters these are, and
-what to type for each, is in the comment block at the head of `cozy_de/keymap.c`.
-
-The two currency signs ¢ and £ and the per mille sign ‰ get their own macros instead, in the `L_ALTGR`
-positions `cozy` uses. £ needs one: its second keystroke is the ´ key, which is not on the base layer, so typing
-it by hand would mean changing layers half way through the sequence.
-
-Two more macros, `MX_HAT` and `MX_BTIC`, produce the **live** (non-combining) `^` and `` ` ``.
-The German layout has no key for either — both are dead keys — so the macros add the trailing
-space that turns a dead key into its spacing character.
-
-The key overrides restore the Cozy Shift mapping on top of the German layout.
-The German layout natively agrees with Cozy on `Shift 1 → !`, `Shift 4 → $`, `Shift 5 → %`,
-`Shift , → ;`, `Shift . → :` and `Shift - → _`; the other eight pairings (`@ # ß & * + ?` on the number row and `"` on
-the apostrophe key) are made by a key override.
-
-Four of those eight — `&`, `*`, `?` and `"` — take two overrides rather than one, one per Shift
-side, because their replacement is itself a shifted keycode. That was issue #14, and the comment
-in `cozy_de/key_overrides.h` walks through the modifier-byte race it caused. The host-side test
-in `tests/cozy_de_key_overrides/` compiles that same header, so the two cannot drift apart.
-
-One more key override keeps the "chameleon" ä key working: plain and with Shift it types ä and Ä,
-while holding Ctrl, Alt or Win turns it into Tab, so `Ctrl+Tab`, `Alt+Tab` and `Win+Tab` stay the
-gestures they always were. Unlike the Shift overrides, this one suppresses no modifier, which is
-what lets you hold Alt (or Win) and tap ä several times to walk through the window list.
-
 # Building this repository
 
 `qmk compile-userspace` doesn't show any error messages when it fails.
@@ -385,7 +352,7 @@ For every keymap that changed **and** carries a version that was never tagged, a
 on the merge commit — so a push that bumped both gets two tags. There is one Release, on the
 first of those tags (`cozy` before `cozy_de`), naming both firmware versions in its body.
 
-Both `.uf2` files are attached whether or not both were tagged, so a release is always a
+Both `.uf2` files are attached regardless of whether both were tagged, so a release is always a
 complete set of firmware. That means one of the two files can carry a version some earlier
 release already carried; the release date and tag tell the two apart, and the release body
 says which of the two rode along rather than being released in its own right.
