@@ -34,10 +34,12 @@ I found that German E1 is indeed the better choice:
   so I effectively needed to switch between both. And that didn't just affect rare or accented characters, but English
   staples like the apostrophe and double quotes!
 - Some silly apps have problems with the US Ext Intl German Umlauts, see [my other keymap] for the full story.
-- Finally German E1 has a software-defined fifth and sixth level (the fourth being Shift+AltGr pressed together)
-  which amazingly also works on both Linux and Windows. Together with the other four levels, this covers all the
-  characters I need, so that I can drop mapping characters via Unicode numbers – removing another mechanism that is
-  differing on Windows and Linux.
+- Finally German E1 has a software-defined fifth and sixth level, which replace the standard fourth level (AltGr+Shift)
+  and have double the capacity with simpler access, since it's a one-shot layer that doesn't need pressing two 
+  modifiers and a key. Instead, it's a modifier and a key and then another key for level 5 or Shift + another key for 
+  level 6. Amazingly, even this multistep mechanic also works on both Linux and Windows. Together with the other three 
+  levels, this covers all the characters I need, so that I can drop mapping characters via Unicode numbers – removing 
+  the last platform-specific keymap mechanism. 
 
 [my other keymap]: https://github.com/matey-jack/qmk-vial-userspace-sofle
 
@@ -45,7 +47,7 @@ So in short: the most current version is `cozy_de`.
 
 # Technical differences between the `cozy` (us-intl) and `cozy_de` implementations
 
-Both keymaps gave almost exactly the same result when I created `cozy_de`. The only diverged in rare characters and 
+Both keymaps gave almost exactly the same result when I created `cozy_de`. They only diverged in rare characters and 
 because I stopped updating `cozy`. However, the implementation differences are significant: 
 
 - `cozy` has a custom-coded "quote mode" feature to switch between US ANSI and US Intl handling of the apostrophe and
@@ -54,6 +56,9 @@ because I stopped updating `cozy`. However, the implementation differences are s
   only moves some rarely used characters.)
 - `cozy` uses the user module `getreuer/custom_shift_keys` while `cozy_de` covers the same functionality (and
   more!) using [QMK's built-in Key Overrides](https://docs.qmk.fm/features/key_overrides).
+  Big thanks goes to Pascal Getreuer for his "custom_shift_keys" module, which this much easier in my original 
+  `cozy` keymap which I still had to make without AI coding support! I think that this is an essential tool to help 
+  non-American users make good keymaps for their language! 
 - In total, `cozy_de` has much less custom code in `process_record_user()`: some macros, printing the firmware
   version, and special handling of the "Windows expose" key.
 
@@ -123,24 +128,21 @@ Thumb keys:
 Punctuation and Shift mappings:
 
 - The ANSI keyboard has 11 punctuation (and accent) keys and 10 more punctuation characters on the Shift+number keys.
-- This keymap has 6 punctuation keys, of which one is actually a one-shot layer activator which behaves like a combining
-  accent key. (For that latter, see below.)
-- I put a lot of thought in choosing the 20 punctuation characters to map to the base and shift layers of those keys (10
-  on Shift+number, 2×5 on the pure punctuation keys). This allows writing normal text as easily as possible and still
+- This keymap has 4 punctuation keys: `'`, `,`, `.` and `-`. (The other places went to the Umlauts.)
+- I put a lot of thought in choosing the 18 characters to map to the base and shift layers of those keys (10
+  on Shift+number, 2×4 on the pure punctuation keys). This allows writing normal text as easily as possible and still
   finding most of the punctuation in a familiar place (either from US ANSI, German Qwertz, or Cozy special.)
 - In particular, the Shift mapping on numbers 1..5 and 7..8 follows US ANSI, which is also making nice use of the
   shine-through keycaps that are only available with those US labels. (Parentheses are all collected on the AltGr layer,
   leaving Shift 9 and 0 free.)
 - `?` is on Shift+0 (very close to its Standard German position on the same level and finger). 
   This is also a great analog to the (US and German) position of `!`.
-- `+` is on Shift+9 as a neighbor of `*`.
+- `+` is on Shift+6 and `ß` on Shift+9, the latter also close to its standard German position.
 - The bottom row triplet `,.-` is exactly as in the German standard, nicely carrying `;:_` on the Shift mapping, which
   is both logical and comfortable, and lets us dispense with the `;:` key of US ANSI. The Shift labels `,<` and `.>` are
   still correct, though, because `<` and `>` are mapped to these keys on the AltGr layer (see "stack of parentheses"
   below).
 - `=` is mapped on the same layer and next to `<` and `>` for easy typing of `<=`, `>=` and fat arrows.
-- Big thanks goes to Pascal Getreuer for his "custom_shift_keys" module, which makes all this possible!
-  I think that this is an essential tool to help non-American users make good keymaps for their language!
 - The apostrophe/quote key is the standard US shift-pairing, but the key moves to the left hand to avoid bigram
   conflicts with the letter T. I recommend swapping this back to the right edge for anyone using a different letter
   mapping (like Colemak, Qwerty, or other).
@@ -152,6 +154,9 @@ QMK Layers:
 - For reasons of my personal keyboard history (not having an Fn layer for many years, and the AltGr layer toggle in a
   much easier to reach spot), nav keys are on the AltGr layer.
 - Both layers have at least one layer activation key on each half of the keyboard.
+- This ReadMe counts layers the way the OS layouts count character levels: Shift is level 2, so the AltGr layer is
+  L3. (The layer keys in the code, like `L2_DEL` and `L3_ESC`, count the firmware layers instead, where the AltGr
+  layer is number 2 and the Fn layer number 3.)
 - AltGr behaves much like the legacy AltGr key, but is in fact a pure firmware layer. Thus it can also modify the
   behavior of non-character keys.
 - AltGr is activated symmetrically with the secondary thumb keys (Delete and Enter) as a tap/hold.
@@ -189,8 +194,8 @@ One-shot layer / combining accents:
   with extra layers is always that the layer toggle itself takes away valuable mapping space, but since this layer is
   only rarely used, we can create a space-saving toggle: a one-shot layer triggered by a mapping that itself is on a
   layer!
-- In particular, this layer has all five combining accent tables from the US ext. intl. layout (Windows version), so
-  that any character-diacritics combinations can be made.
+- In particular, this layer has all seven dead keys of German E1 (see "Accented letters" below), so that any
+  character-diacritics combinations can be made.
   Although this means having to press three keys in sequence to produce a letter like ÿ, it's good to have those rarely
   needed things available at all ... and in a relatively memorable position.
 - To make typing French and Spanish easy, this layer also contains some of the most popular accent-letter pairs directly
@@ -249,8 +254,7 @@ Modifiers:
 
 I can't emphasize enough how useful the number row is on a keyboard: not only can I reuse muscle memory from traditional
 keyboards, but I can also look at the keycaps which directly show base and shift layer characters and indirectly show
-the number of the function key and some hint at the AltGr key. (For example, € on $, ‰ on %, and similar.) 
-TODO: add a macro to actually put ‰ there! 
+the number of the function key and some hint at the AltGr key. (For example, € on $, ‰ on %, and similar.)
 
 Each key carries up to five functions.
 
@@ -313,8 +317,8 @@ idea, one implemented in the firmware and one in the xkb config. Like a dead key
 the next keystroke. Which characters these are, and
 what to type for each, is in the comment block at the head of `cozy_de/keymap.c`.
 
-The two currency signs ¢ and £ get their own macros instead, in the `L_ALTGR` positions `cozy`
-uses. £ needs one: its second keystroke is the ´ key, which is not on the base layer, so typing
+The two currency signs ¢ and £ and the per mille sign ‰ get their own macros instead, in the `L_ALTGR`
+positions `cozy` uses. £ needs one: its second keystroke is the ´ key, which is not on the base layer, so typing
 it by hand would mean changing layers half way through the sequence.
 
 Two more macros, `MX_HAT` and `MX_BTIC`, produce the **live** (non-combining) `^` and `` ` ``.
@@ -335,9 +339,6 @@ One more key override keeps the "chameleon" ä key working: plain and with Shift
 while holding Ctrl, Alt or Win turns it into Tab, so `Ctrl+Tab`, `Alt+Tab` and `Win+Tab` stay the
 gestures they always were. Unlike the Shift overrides, this one suppresses no modifier, which is
 what lets you hold Alt (or Win) and tap ä several times to walk through the window list.
-
-The right thumb key is a plain `Win+Tab` (expose / task view) rather than a Mod-Tap;
-the Gui modifier itself sits on the left thumb key, unchanged from `cozy`.
 
 A copy of the xkb sources of the assumed OS layout is in `reference/xkb/`,
 so that the AltGr mappings used in the keymap can be verified; see the README there.
@@ -362,9 +363,9 @@ so a tag says what changed, the way the hand-made tags used to. Two rules for wr
 - Put it at the end of the string. Extraction stops at the first character outside
   `[0-9A-Za-z._-]`, so `"Layout ASDR_NILT standalone, rev22.2-winkey-fix"` yields the whole
   suffix, while a trailing `", needs testing"` would be silently cut off.
-- Anything that would make an illegal Git ref (a trailing `.`, a doubled `..`, a `.lock`
-  ending) is trimmed away rather than failing the build, so you cannot break the tag step by
-  mistyping a version.
+- Anything that would make an illegal Git ref is cleaned up rather than failing the build: a
+  doubled `..` becomes a single `.`, and a `.lock` ending or trailing `.`, `_` or `-` is dropped.
+  So you cannot break the tag step by mistyping a version.
 
 The tag is the keymap name plus that version: `cozy-rev22.2-winkey-fix`, `cozy_de-rev01`.
 Tags made before this scheme are unprefixed and their suffix was written by hand, so it does
@@ -453,7 +454,7 @@ userspace targets at once.
 ## Extra info
 
 If you wish to point GitHub actions to a different repository, a different branch, or even a different keymap name, you
-can modify `.github/workflows/build_binaries.yml` to suit your needs.
+can modify `.github/workflows/build-on-push.yaml` to suit your needs.
 
 To override the `build` job, you can change the following parameters to use a different QMK repository or branch:
 

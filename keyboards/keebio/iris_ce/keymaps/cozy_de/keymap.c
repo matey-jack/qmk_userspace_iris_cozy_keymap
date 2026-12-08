@@ -56,9 +56,8 @@
     Levels 5 and 6 are reached through the Level-5 latch, which E1 puts on AltGr+F and which this
     keymap exposes as DE_LVL5 on L_ALTGR, mirroring the L_COMB key on the other half of the board:
     both are one-shot layers that apply to the next keystroke only, one implemented in the
-    firmware, the other in the xkb config. DE_LVL5 is the one keycode here that is *not* expected
-    to work on Windows, whose E1 implementation is not known to have an equivalent; everything
-    reachable only through it is listed separately further down.
+    firmware, the other in the OS layout. Everything reachable only through it is listed
+    separately further down.
 */
 // Dead keys. `de(basic)` has only the acute, grave and circumflex (which E1 keeps in place, so
 // `DE_ACUT`, `DE_GRV` and `DE_CIRC` from `keymap_german.h` still apply) plus a diaeresis on
@@ -84,26 +83,16 @@
 
     All of them sit on E1's level 5, reached by tapping DE_LVL5 (the Level-5 latch, on L_ALTGR)
     and then the key named here. Since L_ALTGR is a held layer, that means releasing the layer key
-    between the two keystrokes, so that the second one comes from the base layer. This is the part
-    of the keymap expected to be Linux-only: the Windows E1 implementation is not known to have a
-    Level-5 latch, and nothing else here depends on it.
+    between the two keystrokes, so that the second one comes from the base layer.
 
     DE_LVL5, then:
      - 1, 2 or 3  – US_QRTR ¼, US_HALF ½, US_TQTR ¾.  `de(basic)` inherited ¼ and ½ from
                     `latin(basic)` on level 3; E1 moves all three fractions to level 5.
-     - 5          – UC_PMIL ‰.  E1 does have the per mille sign; `de(basic)` did not.
      - ä          – US_AE æ.  `de(basic)` had it on AltGr+A, which in E1 is the Compose key.
      - ö          – UC_oe œ, which `cozy` typed via QMK Unicode input.
-     - o          – US_OSTR ø.  DE_DSTR (row 1 of L_COMBINE) then o does the same, works on
-                    Windows too, and additionally gives đ and ł.  `de(basic)` had ø on AltGr+O,
+     - o          – US_OSTR ø.  DE_DSTR (row 1 of L_COMBINE) then o does the same, and
+                    additionally gives đ and ł.  `de(basic)` had ø on AltGr+O,
                     which in E1 is dead_abovering.
-
-    Not a character, and gone for good: MX_TQM, the ANSI/Windows "quote mode" switch, disappeared
-    together with the custom code it needed — the OS layout now decides what the accent keys do.
-
-    MX_TABA, the "chameleon" Tab/ä key, keeps its behavior without custom code: it is a plain
-    DE_ADIA (ä/Ä), and the ko_adia_tab key override further down makes it a Tab whenever Ctrl, Alt
-    or Gui is held. An unmodified Tab is on the L_ALTGR layer, as in `cozy`.
 */
 
 enum layer_names {
@@ -127,10 +116,10 @@ enum layer_names {
     MX_HAT and MX_BTIC are the *live* (non-combining) ^ and `, which the German layout has no key
     for — both are dead keys there, and a dead key followed by a space yields its spacing form.
 
-    MX_CENT and MX_PND are the two currency signs that E1 keeps behind the Level-5 latch, so they
-    are Linux-only in the same way the latch is. £ needs the macro most: its second keystroke is
-    the ´ key, which is not on the base layer, so typing it by hand would mean re-entering a layer
-    in the middle of the sequence. ¢ simply has a free spot waiting for it.
+    MX_CENT, MX_PND and MX_PMIL are the two currency signs and the per mille sign, which E1 keeps
+    behind the Level-5 latch. £ needs the macro most: its second keystroke is the ´ key, which is
+    not on the base layer, so typing it by hand would mean re-entering a layer in the middle of the
+    sequence. ¢ and ‰ simply have a free spot waiting for them.
 
     All of them sit where the `cozy` keymap puts them.
 */
@@ -144,8 +133,9 @@ enum custom_keycodes {
     MX_CCED,  // ç   dead cedilla    + c   (needs E1; `de(basic)` hides the cedilla on AltGr+´)
     MX_HAT ,  // ^   dead circumflex + space   (the live, non-combining version)
     MX_BTIC,  // `   dead grave      + space   (likewise)
-    MX_CENT,  // ¢   level-5 latch   + c   (Linux only, like everything behind the latch)
-    MX_PND ,  // £   level-5 latch   + ´   (likewise)
+    MX_CENT,  // ¢   level-5 latch   + c
+    MX_PND ,  // £   level-5 latch   + ´
+    MX_PMIL,  // ‰   level-5 latch   + 5
 };
 
 /*
@@ -195,7 +185,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
             KC_LCTL, L2_Y, KC_X, KC_C, KC_V, DE_QUOT, KC_LGUI,    MC_WINT, KC_J  , KC_M, DE_COMM, DE_DOT, L2_MINS, L3_ENT,
                                     KC_LALT, L2_DEL , KC_SPC ,      KC_E , L2_INS, KC_RCTL
         ),
-    // Extra letter layer, rarely used, since äöü are on the base layer and ß is on Shift+6.
+    // Extra letter layer, rarely used, since äöü are on the base layer and ß is on Shift+9.
     // accented letters: ß once more (on the S key), and the five macros é è à ñ ç
     //                   (minuscules only, see the enum above). äöü are not repeated here:
     //                   an unshifted key of the base layer is never worth a second position.
@@ -218,7 +208,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     // Its siblings ^ and ` are dead keys in the German layout, so MX_HAT and MX_BTIC add the space
     // that turns them into the live characters. ¢ and £ are macros too, see the enum above.
     [L_ALTGR] = LAYOUT(
-            KC_NO  , DE_IEXL, MX_CENT, MX_PND , DE_EURO, KC_NO  ,                       MX_HAT , DE_PIPE, DE_LBRC, DE_RBRC, DE_IQUE, KC_DEL ,
+            KC_NO  , DE_IEXL, MX_CENT, MX_PND , DE_EURO, MX_PMIL,                       MX_HAT , DE_PIPE, DE_LBRC, DE_RBRC, DE_IQUE, KC_DEL ,
             KC_TAB ,S(KC_TAB),KC_PRWD, KC_UP  , KC_NXWD, L_COMB ,                       DE_LVL5, DE_BSLS, DE_LCBR, DE_RCBR, DE_TILD, DE_DEG ,
             KC_LSFT, KC_HOME, KC_LEFT, KC_DOWN, KC_RGHT, KC_END ,                       MX_BTIC, DE_SLSH, DE_LPRN, DE_RPRN, DE_SCLN, KC_RSFT,
             KC_LCTL, KC_TRNS, KC_PGUP, KC_PGDN, KC_TRNS, KC_ENT , KC_LGUI,     KC_LGUI, DE_MUL , DE_EQL , DE_LABK, DE_RABK, DE_NDSH, KC_INS ,
@@ -251,7 +241,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     The accented letters here are minuscules. Capitals are out of scope on purpose: they are rare
     enough to be typed as an explicit dead accent from row 1 of L_COMBINE plus a shifted letter,
     and leaving them out keeps this table a plain list of two keycodes per entry. The same two
-    columns describe the live ^ and ` (a dead key plus a space) and the two level-5 currency
+    columns describe the live ^ and ` (a dead key plus a space) and the three level-5
     signs (the latch plus a key), so all of them share one sender.
 */
 typedef struct {
@@ -270,6 +260,7 @@ static const prefixed_key_t prefixed_keys[] = {
     {MX_BTIC, DE_GRV , KC_SPC },  // `
     {MX_CENT, DE_LVL5, DE_C   },  // ¢
     {MX_PND , DE_LVL5, DE_ACUT},  // £
+    {MX_PMIL, DE_LVL5, DE_5   },  // ‰
 };
 
 /*
