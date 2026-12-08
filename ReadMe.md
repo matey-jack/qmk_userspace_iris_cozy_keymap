@@ -225,13 +225,12 @@ One-shot layer / combining accents:
   to switch between AltGr and Shift.
   Those are `);` placed next to each other, for the convenience of C-like programming languages; and `=` placed next to
   `<` and `>`.
-- TODO: this needs update both in ReadMe and implementation: I don't use the swapped mappings anymore and want to 
-  remove them.
-  AltGr also swaps the function of Space and Enter as well as Backward delete and Forward delete.
-  This lets me do more editing and confirming dialogs with the left hand while the right is on the mouse. (You might not
-  need this on a one-piece keyboard, but on a split, the other side of the board is further away!)
 - Since I use the AltGr layer a lot, I have secondary activation keys for it that are not on the thumbs.
   It's great for one-handed usage, especially with nav keys that are used when not in typing flow.
+- Historic remark about a learning I had: originally the AltGr layer also swapped Enter with Space and (forward) Delete 
+  with Backspace. This was meant to aid one-handed usage, but turned out to cause more typos than it did good. So I 
+  removed all of this and only added a redundant left-hand Enter key on the AltGr layer, but in a position less likely 
+  to cause typos.
 
 Fn layer:
 

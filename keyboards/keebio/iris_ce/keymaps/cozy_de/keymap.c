@@ -208,11 +208,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     // Its siblings ^ and ` are dead keys in the German layout, so MX_HAT and MX_BTIC add the space
     // that turns them into the live characters. ¢ and £ are macros too, see the enum above.
     [L_ALTGR] = LAYOUT(
-            KC_NO  , DE_IEXL, MX_CENT, MX_PND , DE_EURO, MX_PMIL,                       MX_HAT , DE_PIPE, DE_LBRC, DE_RBRC, DE_IQUE, KC_DEL ,
+            KC_NO  , DE_IEXL, MX_CENT, MX_PND , DE_EURO, MX_PMIL,                       MX_HAT , DE_PIPE, DE_LBRC, DE_RBRC, DE_IQUE, KC_BSPC,
             KC_TAB ,S(KC_TAB),KC_PRWD, KC_UP  , KC_NXWD, L_COMB ,                       DE_LVL5, DE_BSLS, DE_LCBR, DE_RCBR, DE_TILD, DE_DEG ,
             KC_LSFT, KC_HOME, KC_LEFT, KC_DOWN, KC_RGHT, KC_END ,                       MX_BTIC, DE_SLSH, DE_LPRN, DE_RPRN, DE_SCLN, KC_RSFT,
-            KC_LCTL, KC_TRNS, KC_PGUP, KC_PGDN, KC_TRNS, KC_ENT , KC_LGUI,     KC_LGUI, DE_MUL , DE_EQL , DE_LABK, DE_RABK, DE_NDSH, KC_INS ,
-                                                KC_LALT, KC_TRNS, KC_TRNS,     KC_NO  , KC_TRNS, KC_RCTL
+            KC_LCTL, KC_TRNS, KC_PGUP, KC_PGDN, KC_TRNS, KC_ENT , KC_LGUI,     KC_LGUI, DE_MUL , DE_EQL , DE_LABK, DE_RABK, DE_NDSH, KC_TRNS,
+                                                KC_LALT, KC_TRNS, KC_TRNS,     KC_TRNS, KC_TRNS, KC_RCTL
         ),
     // Function layer, like on a laptop.
     // Note that Hue cycles around, while Speed, Saturation and Value clamp at min/max.
