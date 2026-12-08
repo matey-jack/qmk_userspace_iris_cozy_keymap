@@ -39,7 +39,7 @@
 // and the SEND_STRING delay.
 #include "cozy_common.h"
 
-#define VERSION_STRING "Cozy-DE, rev03.4-fix-pgup-L3-conflict"
+#define VERSION_STRING "Cozy-DE, rev03.5-pmil-and-cleanup"
 
 /*
     Dead keys and characters that xkb's `de(e1)` puts on the AltGr (level 3) level
