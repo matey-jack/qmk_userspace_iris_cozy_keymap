@@ -45,8 +45,8 @@ So in short: the most current version is `cozy_de`.
 
 # Technical differences between the `cozy` (us-intl) and `cozy_de` implementations
 
-`keyboards/keebio/iris_ce/keymaps/cozy_de` is a second keymap with the same physical layout,
-the same four layers and the same QMK keycodes as `cozy`, but with two differences:
+Both keymaps gave almost exactly the same result when I created `cozy_de`. The only diverged in rare characters and 
+because I stopped updating `cozy`. However, the implementation differences are significant: 
 
 - `cozy` has a custom-coded "quote mode" feature to switch between US ANSI and US Intl handling of the apostrophe and
   tilde keys. `cozy_de` plainly doesn't need this, because the German software keymaps are equal in the base and Shift
@@ -97,8 +97,6 @@ letter mapping.
 
 ## Some key points of the layout (other than the letter mapping)
 
-TODO: Umlauts and some other details are outdated and still need fixing
-
 Many keys are in the same (relative) position as on a traditional keyboard:
 
 - On the left edge we have Escape, Tab, Shift, Ctrl in the traditional order.
@@ -118,7 +116,9 @@ Thumb keys:
   would lead to same-finger bigrams.)
 - Out of Iris' four thumb keys on each side, only one more is easy to reach. I put (forward) Delete on one of them and
   Enter on the other. This is the biggest change from the ANSI wide actually, and I find it both very practical and easy
-  to get used to.
+  to get used to. TODO: fix this, mention the Del/Ins mirror and the previous Space/Enter mirror. Reason for changing
+  (back to a more traditional) pinky-enter was that once I started typing faster on this keymap (which took more than a 
+  year of regular use!) the sequence "e" then Enter (or reverse) led to typos!
 
 Punctuation and Shift mappings:
 
@@ -131,7 +131,8 @@ Punctuation and Shift mappings:
 - In particular, the Shift mapping on numbers 1..5 and 7..8 follows US ANSI, which is also making nice use of the
   shine-through keycaps that are only available with those US labels. (Parentheses are all collected on the AltGr layer,
   leaving Shift 9 and 0 free.)
-- `?` is retained in its German position on Shift+0, which is a great analog to the (US and German) position of `!`.
+- `?` is on Shift+0 (very close to its Standard German position on the same level and finger). 
+  This is also a great analog to the (US and German) position of `!`.
 - `+` is on Shift+9 as a neighbor of `*`.
 - The bottom row triplet `,.-` is exactly as in the German standard, nicely carrying `;:_` on the Shift mapping, which
   is both logical and comfortable, and lets us dispense with the `;:` key of US ANSI. The Shift labels `,<` and `.>` are
@@ -213,7 +214,9 @@ One-shot layer / combining accents:
   to switch between AltGr and Shift.
   Those are `);` placed next to each other, for the convenience of C-like programming languages; and `=` placed next to
   `<` and `>`.
-- AltGr also swaps the function of Space and Enter as well as Backward delete and Forward delete.
+- TODO: this needs update both in ReadMe and implementation: I don't use the swapped mappings anymore and want to 
+  remove them.
+  AltGr also swaps the function of Space and Enter as well as Backward delete and Forward delete.
   This lets me do more editing and confirming dialogs with the left hand while the right is on the mouse. (You might not
   need this on a one-piece keyboard, but on a split, the other side of the board is further away!)
 - Since I use the AltGr layer a lot, I have secondary activation keys for it that are not on the thumbs.
@@ -244,11 +247,11 @@ Modifiers:
   When moving the right hand a bit, it can also easily hold Ctrl+Win+Nav for some other arrow key combos on the other
   hand.
 
-I can't emphasize enough how useful the number row is on a keyboard:
-not only can I reuse muscle memory from traditional keyboards,
-but I can also look at the keycaps which directly show base and shift layer characters and indirectly show the number of
-the function key
-and some hint at the AltGr key. (For example, € on $, ‰ on %, and similar.)
+I can't emphasize enough how useful the number row is on a keyboard: not only can I reuse muscle memory from traditional
+keyboards, but I can also look at the keycaps which directly show base and shift layer characters and indirectly show
+the number of the function key and some hint at the AltGr key. (For example, € on $, ‰ on %, and similar.) 
+TODO: add a macro to actually put ‰ there! 
+
 Each key carries up to five functions.
 
 This is why I wouldn't want one of those "40%" or minimal keyboards which drop the number row and spread its content
@@ -307,8 +310,7 @@ A handful of `cozy`'s characters are not single keys on E1: it keeps them on lev
 `ISO_Level5_Latch`. That latch is on the `L_ALTGR` layer as `DE_LVL5`, in the position that
 mirrors the `L_COMB` one-shot layer key on the other half of the board — the two are the same
 idea, one implemented in the firmware and one in the xkb config. Like a dead key it applies to
-the next keystroke. This is the only part of the keymap expected to be **Linux-only**, since the
-Windows E1 implementation is not known to have a Level-5 latch. Which characters these are, and
+the next keystroke. Which characters these are, and
 what to type for each, is in the comment block at the head of `cozy_de/keymap.c`.
 
 The two currency signs ¢ and £ get their own macros instead, in the `L_ALTGR` positions `cozy`
